@@ -1,0 +1,37 @@
+.group {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.button {
+  flex: 1;
+  padding: 8px 18px;
+  background: transparent;
+  color: var(--ink-soft);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.button:hover {
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+}
+
+.active,
+.active:hover {
+  background: var(--brand);
+  color: #fff;
+}
+
+@media (min-width: 640px) {
+  .button {
+    flex: none;
+  }
+}

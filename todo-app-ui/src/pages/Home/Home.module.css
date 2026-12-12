@@ -1,0 +1,79 @@
+.page {
+  min-height: 100vh;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-7);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .main {
+    padding: var(--space-5) var(--space-5) var(--space-7);
+    margin-top: var(--space-2);
+  }
+
+  .toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: form stays in view on the left, list scrolls on the right */
+@media (min-width: 1024px) {
+  .main {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+
+  .layout {
+    grid-template-columns: 340px 1fr;
+    gap: var(--space-6);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: var(--space-5);
+  }
+}

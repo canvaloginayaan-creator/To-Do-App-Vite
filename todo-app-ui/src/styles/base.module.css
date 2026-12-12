@@ -1,0 +1,104 @@
+/* Design tokens, reset and shared accessibility rules.
+   Kept in a CSS Module (using :global) so the whole project uses CSS Modules only. */
+
+:global(:root) {
+  /* Colour */
+  --ink: #1b2b34;
+  --ink-soft: #52646e;
+  --paper: #e9efed;
+  --surface: #ffffff;
+  --line: #d3ded9;
+
+  --brand: #0e6b5c;
+  --brand-dark: #0a5246;
+  --brand-tint: #dcefea;
+
+  --high: #b8381d;
+  --high-edge: #e0553a;
+  --high-tint: #fce6e0;
+  --medium: #8a5a0b;
+  --medium-edge: #e3a02b;
+  --medium-tint: #fbf0d6;
+  --low: #2f6b47;
+  --low-edge: #4f9a6b;
+  --low-tint: #e0f0e6;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Figtree', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Shape + depth */
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --shadow-rest: 0 1px 2px rgba(27, 43, 52, 0.06);
+  --shadow-lift: 0 10px 24px -12px rgba(27, 43, 52, 0.3);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
+
+:global(*),
+:global(*::before),
+:global(*::after) {
+  box-sizing: border-box;
+}
+
+:global(html) {
+  -webkit-text-size-adjust: 100%;
+}
+
+:global(body) {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:global(h1),
+:global(h2),
+:global(h3),
+:global(p),
+:global(ul) {
+  margin: 0;
+}
+
+:global(ul) {
+  padding: 0;
+  list-style: none;
+}
+
+:global(button),
+:global(input),
+:global(select),
+:global(textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:global(button) {
+  cursor: pointer;
+}
+
+:global(:focus-visible) {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(*),
+  :global(*::before),
+  :global(*::after) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
